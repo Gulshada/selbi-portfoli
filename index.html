@@ -5,98 +5,197 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Selbi — Shaxsiy Portfolio</title>
     <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body {
-            font-family: Arial, sans-serif;
-            background: #f4f7fb;
-            color: #1f2937;
-            line-height: 1.6;
-            padding: 30px 16px;
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
         }
-        .container {
-            max-width: 820px;
-            margin: 0 auto;
-            background: #ffffff;
-            border-radius: 14px;
-            padding: 32px;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+        body {
+            background-color: #f8fafc;
+            color: #1e293b;
+            line-height: 1.6;
         }
         header {
-            border-bottom: 2px solid #e5e7eb;
-            padding-bottom: 20px;
-            margin-bottom: 24px;
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
         }
-        h1 { font-size: 28px; color: #0f172a; }
-        .role { color: #2563eb; font-weight: bold; margin-top: 4px; }
-        section { margin-bottom: 24px; }
-        h2 { font-size: 20px; margin-bottom: 12px; color: #111827; }
-        .skills { display: flex; flex-wrap: wrap; gap: 8px; }
-        .badge {
-            background: #eff6ff;
-            color: #1d4ed8;
-            padding: 6px 12px;
-            border-radius: 999px;
-            font-size: 14px;
+        header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+        }
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto 25px;
+        }
+        .btn {
+            display: inline-block;
+            background: white;
+            color: #4f46e5;
+            padding: 12px 28px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+        nav {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            text-align: center;
+            padding: 15px 0;
+        }
+        nav a {
+            color: #334155;
+            text-decoration: none;
+            margin: 0 18px;
             font-weight: 600;
+            transition: color 0.2s;
         }
-        .project {
-            border: 1px solid #e5e7eb;
-            border-radius: 10px;
-            padding: 14px 16px;
-            margin-bottom: 12px;
-            background: #fafafa;
+        nav a:hover {
+            color: #4f46e5;
         }
-        .project h3 { font-size: 16px; margin-bottom: 4px; }
+        .container {
+            max-width: 1000px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+        section {
+            margin-bottom: 60px;
+        }
+        h2 {
+            font-size: 2rem;
+            color: #0f172a;
+            margin-bottom: 20px;
+            border-left: 5px solid #4f46e5;
+            padding-left: 15px;
+        }
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.2s;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        .card h3 {
+            color: #4f46e5;
+            margin-bottom: 10px;
+        }
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .skill-tag {
+            background: #e0e7ff;
+            color: #3730a3;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+        .contact-box {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            text-align: center;
+        }
         footer {
-            border-top: 1px solid #e5e7eb;
-            padding-top: 16px;
-            font-size: 14px;
-            color: #4b5563;
+            background: #0f172a;
+            color: #94a3b8;
+            text-align: center;
+            padding: 25px 20px;
+            margin-top: 60px;
         }
     </style>
 </head>
 <body>
+
+    <header>
+        <h1>Salom, men Selbi!</h1>
+        <p>Axborot texnologiyalari va Web-dasturlash yo‘nalishi talabasi. Zamonaviy, qulay va kreativ veb-saytlar yaratishga qiziqaman.</p>
+        <a href="#projects" class="btn">Loyihalarimni ko‘rish</a>
+    </header>
+
+    <nav>
+        <a href="#about">Men haqimda</a>
+        <a href="#skills">Ko‘nikmalar</a>
+        <a href="#projects">Loyihalar</a>
+        <a href="#contact">Bog‘lanish</a>
+    </nav>
+
     <div class="container">
-        <header>
-            <h1>Selbi</h1>
-            <div class="role">Axborot texnologiyalari va dasturlash yo‘nalishi talabasi</div>
-            <p style="margin-top: 10px;">
-                Veb-dasturlash, ma’lumotlar bazalari va Cloud Computing texnologiyalarini o‘rganmoqdaman.
-                Amaliy loyihalar orqali bilim va ko‘nikmalarimni rivojlantirib boryapman.
-            </p>
-        </header>
+        <section id="about">
+            <h2>Men haqimda</h2>
+            <div class="card">
+                <p>Men Selbi — raqamli texnologiyalar, dasturlash va UI/UX dizayn sohalarida bilim olib, amaliy loyihalar ustida ishlayotgan yosh mutaxassisman. Maqsadim — foydalanuvchilar uchun tushunarli, tezkor va estetik jihatdan chiroyli veb-ilovalar ishlab chiqish.</p>
+            </div>
+        </section>
 
-        <section>
-            <h2>Bilim va ko‘nikmalar</h2>
+        <section id="skills">
+            <h2>Bilim va ko‘nikmalarim</h2>
             <div class="skills">
-                <span class="badge">HTML5 &amp; CSS3</span>
-                <span class="badge">JavaScript</span>
-                <span class="badge">Python</span>
-                <span class="badge">SQL / MySQL</span>
-                <span class="badge">Git &amp; GitHub</span>
-                <span class="badge">Cloud Computing</span>
+                <span class="skill-tag">HTML5 & CSS3</span>
+                <span class="skill-tag">JavaScript (DOM)</span>
+                <span class="skill-tag">UI/UX Dizayn</span>
+                <span class="skill-tag">Bulutli texnologiyalar</span>
+                <span class="skill-tag">Ma'lumotlar bazasi</span>
+                <span class="skill-tag">Git & GitHub</span>
             </div>
         </section>
 
-        <section>
-            <h2>Loyihalar</h2>
-            <div class="project">
-                <h3>1. Shaxsiy Portfolio Sayti</h3>
-                <p>HTML va CSS yordamida yaratilgan hamda GitHub Pages orqali internetga joylashtirilgan veb-sahifa.</p>
-            </div>
-            <div class="project">
-                <h3>2. Cloud Computing amaliy ishlari</h3>
-                <p>Bulutli xizmatlar, veb-xosting va zamonaviy dasturiy arxitektura bo‘yicha laboratoriya loyihalari.</p>
+        <section id="projects">
+            <h2>Amaliy loyihalarim</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <h3>Elektron Dekanat Tizimi</h3>
+                    <p>Talabalar va o‘qituvchilar uchun dars jadvali, baholar hamda hujjat aylanishini qulaylashtiruvchi interaktiv veb-platforma maketi va funksional qismi.</p>
+                </div>
+                <div class="card">
+                    <h3>Ta'lim Portali</h3>
+                    <p>O‘quv qo‘llanmalar, elektron kitoblar va onlayn sertifikatlar tizimini o‘z ichiga olgan zamonaviy LMS veb-sayti.</p>
+                </div>
+                <div class="card">
+                    <h3>Shaxsiy Portfolio</h3>
+                    <p>HTML5 va CSS3 asosida yaratilgan, barcha qurilmalarga (telefon va kompyuterga) moslashuvchan shaxsiy vizitka sayti.</p>
+                </div>
             </div>
         </section>
 
-        <footer>
-            <strong>Aloqa:</strong> GitHub: github.com/Gulshada/selbi-portfoli
-        </footer>
+        <section id="contact">
+            <h2>Bog‘lanish</h2>
+            <div class="contact-box">
+                <p>Hamkorlik yoki savollar uchun menga murojaat qilishingiz mumkin:</p><br>
+                <p><strong>Email:</strong> selbi.portfolio@example.com</p>
+                <p><strong>Telegram:</strong> @selbi_dev</p>
+                <p><strong>GitHub:</strong> github.com/Gulshada/selbi-portfoli</p>
+            </div>
+        </section>
     </div>
+
+    <footer>
+        <p>&copy; 2026 Selbi Portfolio. Barcha huquqlar himoyalangan.</p>
+    </footer>
+
 </body>
 </html>
-
-GitHub (https://github.com/Gulshada/selbi-portfoli)
-Gulshada/selbi-portfoli
-Contribute to Gulshada/selbi-portfoli development by creating an account on GitHub.
